@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicWave - Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">♪</span> MusicWave</div>
+    <nav>
+      <button class="nav-item active" data-section="home">⌂ <span>Home</span></button>
+      <button class="nav-item" data-section="favorites">♥ <span>Favorites</span></button>
+      <button class="nav-item" data-section="recent">◷ <span>Recently Played</span></button>
+    </nav>
+    <div class="playlist-box">
+      <p>Your Library</p>
+      <button id="createPlaylist">＋ Create Playlist</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="mobile-brand">♪ MusicWave</div>
+      <div class="search-wrap">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Search songs, artists..." aria-label="Search songs">
+      </div>
+      <button id="themeBtn" class="icon-btn" title="Toggle theme">☾</button>
+    </header>
+
+    <section id="home" class="section active-section">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL MUSIC SPACE</p>
+          <h1>Good music.<br><span>Good mood.</span></h1>
+          <p>Discover tracks, build your favorites and enjoy your playlist.</p>
+          <button id="heroPlay" class="primary-btn">▶ Play Featured</button>
+        </div>
+        <div class="hero-disc">♫</div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Popular Tracks</h2>
+          <p>Hand-picked tracks for your session</p>
+        </div>
+        <span id="trackCount"></span>
+      </div>
+      <div id="songList" class="song-list"></div>
+    </section>
+
+    <section id="favorites" class="section">
+      <div class="section-head"><div><h2>Your Favorites</h2><p>Tracks you have liked</p></div></div>
+      <div id="favoriteList" class="song-list"></div>
+    </section>
+
+    <section id="recent" class="section">
+      <div class="section-head"><div><h2>Recently Played</h2><p>Your latest listening history</p></div></div>
+      <div id="recentList" class="song-list"></div>
+    </section>
+  </main>
+
+  <footer class="player">
+    <div class="now-playing">
+      <div id="playerArt" class="mini-art">♪</div>
+      <div class="now-text">
+        <strong id="playerTitle">Select a track</strong>
+        <span id="playerArtist">MusicWave</span>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="control-row">
+        <button id="shuffleBtn" class="control">⤨</button>
+        <button id="prevBtn" class="control">⏮</button>
+        <button id="playBtn" class="play-btn">▶</button>
+        <button id="nextBtn" class="control">⏭</button>
+        <button id="repeatBtn" class="control">↻</button>
+      </div>
+      <div class="progress-row">
+        <span id="currentTime">0:00</span>
+        <input id="progress" type="range" min="0" max="100" value="0">
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+    <div class="volume">
+      <span>🔊</span>
+      <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8">
+    </div>
+  </footer>
+
+  <audio id="audio"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
